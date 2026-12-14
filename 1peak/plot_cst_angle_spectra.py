@@ -17,18 +17,21 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, MaxNLocator
 
-# Font sizes and line weights are copied from
-# plot_spectral_comparison_3x3.py so this figure matches the 3x3 panels when
-# both are placed in the manuscript at the same scale.
+# These are the type sizes the tracked cst_angle_spectra_{410,530,610} figures
+# were drawn at; the 530 nm one is panel (c) of Fig. 1.  An earlier edit raised
+# them to the 3x3 figure's 16/17 pt without redrawing those files, so a rerun
+# no longer matched them.  With these values, redrawing a figure from the
+# spectra it was drawn from reproduces its SVG exactly, apart from
+# matplotlib's random ids (checked on the 610 nm spectra of 2026-12-13).
 matplotlib.rcParams.update({
     'font.family': 'serif',
     'font.serif': ['Times New Roman', 'Tinos', 'DejaVu Serif', 'serif'],
-    'font.size': 16.0,
-    'axes.labelsize': 17.0,
+    'font.size': 11.5,
+    'axes.labelsize': 15.5,
     'axes.linewidth': 0.8,
-    'xtick.labelsize': 16.0,
-    'ytick.labelsize': 16.0,
-    'legend.fontsize': 16.0,
+    'xtick.labelsize': 12.5,
+    'ytick.labelsize': 12.5,
+    'legend.fontsize': 11.5,
     'mathtext.fontset': 'stix',
     'axes.unicode_minus': False,
     'pdf.fonttype': 42,

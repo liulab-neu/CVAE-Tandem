@@ -5,25 +5,25 @@ cst_source_0deg_file	/home/yuxiao/Yuxiao Li/tandem/1peak/610/cst/00001.b
 cst_source_30deg_file	/home/yuxiao/Yuxiao Li/tandem/1peak/610/cst/00002.b
 cst_source_60deg_file	/home/yuxiao/Yuxiao Li/tandem/1peak/610/cst/00003.b
 design_wavelength_nm	610.0000000000
-R	3.9489970207
-n_host1	2.8254466057
-n_host2	2.8254466057
+R	3.6668295860
+n_host1	2.8222250938
+n_host2	2.8222250938
 final_result_source_file	/home/yuxiao/Yuxiao Li/tandem/1peak/610/cvae/cvae_data.txt
 final_result_source_column	tandem_response_transmittance
 cst_average_angles_deg	0,30,60
 cst_average_formula	(T_0deg + T_30deg + T_60deg) / 3
-cst_average_min_index	551
-cst_average_min_wavelength_nm	610.9970092800
-cst_average_min_transmittance	2.4985899141e-02
-final_result_min_index	549
-final_result_min_wavelength_nm	610.1575927700
-final_result_min_transmittance	3.8669358939e-02
-cst_average_minus_final_min_wavelength_nm	0.8394165100
-cst_average_minus_final_min_transmittance	-1.3683459798e-02
-cst_average_vs_final_mse	6.7000267969e-04
-cst_average_vs_final_rmse	2.5884409974e-02
-cst_average_vs_final_mae	1.6651592549e-02
-cst_average_vs_final_max_abs_error	1.0680557853e-01
-cst_average_vs_final_r_squared	9.8444744572e-01
-cst_average_vs_final_correlation	9.9238540500e-01
-cst_average_vs_final_local_580_640nm_rmse	5.3740266639e-02
+cst_average_min_index	550
+cst_average_min_wavelength_nm	610.5773315400
+cst_average_min_transmittance	4.9584747140e-02
+final_result_min_index	546
+final_result_min_wavelength_nm	608.8984985400
+final_result_min_transmittance	6.4952492714e-02
+cst_average_minus_final_min_wavelength_nm	1.6788330000
+cst_average_minus_final_min_transmittance	-1.5367745574e-02
+cst_average_vs_final_mse	6.6076926114e-04
+cst_average_vs_final_rmse	2.5705432522e-02
+cst_average_vs_final_mae	1.6272282760e-02
+cst_average_vs_final_max_abs_error	1.1831002573e-01
+cst_average_vs_final_r_squared	9.8288988738e-01
+cst_average_vs_final_correlation	9.9147791750e-01
+cst_average_vs_final_local_580_640nm_rmse	5.4825709986e-02

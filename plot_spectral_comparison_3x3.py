@@ -30,6 +30,12 @@ matplotlib.rcParams.update({
     # clone that is, so it has to precede the DejaVu fallback or the figure
     # silently renders in a visibly different face from its neighbours.
     'font.serif': ['Times New Roman', 'Nimbus Roman', 'DejaVu Serif', 'serif'],
+    # Only the panel letters are sans-serif, in Arial like the letters of the
+    # paper's other figures.  Liberation Sans has Arial's metrics and stands
+    # in where Arial is not installed; the SVG names Arial first, so Word and
+    # PowerPoint show Arial.
+    'font.sans-serif': ['Arial', 'Liberation Sans', 'Nimbus Sans',
+                        'DejaVu Sans'],
     'font.size': 16.0,
     'axes.labelsize': 17.0,
     'axes.titlesize': 17.0,
@@ -425,8 +431,8 @@ def create_figure(peak_kind):
         'CVAE-Assisted Tandem',
         'CST Validation',
     )
-    reference_labels = ('Ideal target spectrum', 'CVAE generated spectrum',
-                        'CST simulated spectrum')
+    reference_labels = ('Ideal Target Spectrum', 'CVAE Generated Spectrum',
+                        'CST Simulated Spectrum')
 
     fig, axes = plt.subplots(
         3,
@@ -441,7 +447,9 @@ def create_figure(peak_kind):
         left=0.075,
         right=0.985,
         bottom=0.075,
-        top=0.875,
+        # Leaves the two-line 16 pt legend as much room above the panels as
+        # the titles leave above the legend.
+        top=0.867,
         wspace=0.24,
         hspace=0.22,
     )
@@ -482,22 +490,26 @@ def create_figure(peak_kind):
                 zorder=2,
             )
             style_axis(ax)
-            if method != 'cst':
-                label_notches(
-                    ax,
-                    renderer,
-                    wavelengths,
-                    second_curve,
-                    first_curve,
-                    resonance_count,
-                    # The Direct-Tandem reference is the analytic ideal target,
-                    # so it carries the requested design wavelengths.  The CVAE
-                    # reference is a generated, physically realisable spectrum,
-                    # so it carries its own resonance positions.
-                    reference_values=(
-                        requested_resonances if method == 'tandem' else None
-                    ),
-                )
+            # Every column carries the two-line stack: the orange curve's dip
+            # on top and the blue curve's below. In the CST column that is the
+            # simulated dip over the network's, so the validation gap can be
+            # read off the panel itself.
+            label_notches(
+                ax,
+                renderer,
+                wavelengths,
+                second_curve,
+                first_curve,
+                resonance_count,
+                # The Direct-Tandem reference is the analytic ideal target, so
+                # it carries the requested design wavelengths.  The CVAE
+                # reference is a generated, physically realisable spectrum and
+                # the CST reference a simulated one, so both carry their own
+                # measured resonance positions.
+                reference_values=(
+                    requested_resonances if method == 'tandem' else None
+                ),
+            )
 
     # Axis labels go on every panel of the left column and bottom row rather
     # than once for the whole grid.
@@ -508,10 +520,12 @@ def create_figure(peak_kind):
     fig.align_ylabels(axes[:, 0])
     fig.align_xlabels(axes[-1, :])
 
+    # Every word capitalised, like the column titles and the method names in
+    # them; mixing the two styles within one legend read as inconsistent.
     column_legend_labels = (
-        ('Ideal target spectrum', 'Direct Tandem response'),
-        ('CVAE generated spectrum', 'CVAE-Assisted response'),
-        ('CST simulated spectrum', 'Final network response'),
+        ('Ideal Target Spectrum', 'Direct Tandem Response'),
+        ('CVAE Generated Spectrum', 'CVAE-Assisted Response'),
+        ('CST Simulated Spectrum', 'Final Network Response'),
     )
     orange_handle = Line2D(
         [], [], color=ORANGE, linewidth=1.15, linestyle=(0, (4, 2.2))
@@ -519,6 +533,8 @@ def create_figure(peak_kind):
     blue_handle = Line2D([], [], color=BLUE, linewidth=1.35)
     # Panel letters sit at the left edge of each column's labels, on the
     # column titles' line: same size, same top, so they read as one row.
+    # At 16 pt the letters take the same share of the figure width as those
+    # of the paper's other figures.
     fig.canvas.draw()
     to_figure = fig.transFigure.inverted()
     title_top = 0.975
@@ -545,6 +561,7 @@ def create_figure(peak_kind):
             ha='left',
             va='top',
             fontsize=16.0,
+            fontfamily='sans-serif',
             color=DARK,
         )
         fig.legend(
@@ -557,12 +574,14 @@ def create_figure(peak_kind):
             # The legend is centred on its column, so its width has to stay
             # inside the column: the spelled-out labels are wide enough that a
             # full-length handle at the body size pushes the entry out past the
-            # panel's left edge.
-            handlelength=1.5,
-            handletextpad=0.4,
+            # panel's left edge.  1.3 x 16 pt keeps the handle at the 21 pt it
+            # had at the earlier 14 pt legend size.
+            handlelength=1.3,
+            handletextpad=0.35,
             labelspacing=0.20,
             borderaxespad=0,
-            fontsize=14.0,
+            # The same size as the titles and axis labels.
+            fontsize=16.0,
         )
 
     output_dir = os.path.join(ROOT_DIR, peak_kind, 'figures')
