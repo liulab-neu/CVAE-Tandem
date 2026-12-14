@@ -77,9 +77,10 @@ FIGURE_STYLE = {
     'ytick.major.width': 0.9,
     'xtick.minor.width': 0.7,
     'ytick.minor.width': 0.7,
-    # The legend keeps the smaller size: three spelled-out entries at the
-    # panel size would be wider than the canvas.
-    'legend.fontsize': BASE_FONT - 3.0,
+    # The legend is set at the same size as the titles and axis labels, as it is
+    # in the 3x3 figures. It fits on one line only with the 3x3's tighter
+    # handles (see draw).
+    'legend.fontsize': BASE_FONT + 1.0,
     'lines.solid_capstyle': 'round',
     'lines.dash_capstyle': 'round',
     'mathtext.fontset': 'stix',
@@ -292,8 +293,7 @@ def draw(wavelengths, cases, columns, error_symbol):
         # Target in the title, the two errors on a second, quieter line below
         # it -- one long title per panel was what made the old version run into
         # its neighbour.  The pad has to clear the whole error line, not just
-        # its baseline, or the two run together.  Panel letters are added
-        # during layout, not here.
+        # its baseline, or the two run together.
         axes.set_title(case['label'], loc='center', pad=TITLE_PAD, color=DARK)
         # A design that misses the admissibility conditions still has dip
         # positions and still has an error; the dagger says the response is
@@ -316,13 +316,15 @@ def draw(wavelengths, cases, columns, error_symbol):
         style(axes, wavelengths)
     for axes in flat[len(cases):]:
         axes.axis('off')
-    # One label for the whole grid rather than one per edge panel: every panel
-    # shares both axes, so repeating the names adds ink without information.
-    # The x label goes on the middle panel of the bottom row rather than on the
-    # figure, because an outside legend already occupies the strip a figure-level
-    # label would be placed in.
-    panels[-1, columns // 2].set_xlabel('Wavelength (nm)')
-    figure.supylabel('Transmittance', color=DARK)
+    # Every panel in the left column gets its own y label and every panel in
+    # the bottom row its own x label, as in the 3x3 figures (Figs. 3-4). A
+    # single shared label per axis is the style those figures replaced.
+    for axes in panels[:, 0]:
+        axes.set_ylabel('Transmittance')
+    for axes in panels[-1, :]:
+        axes.set_xlabel('Wavelength (nm)')
+    figure.align_ylabels(panels[:, 0])
+    figure.align_xlabels(panels[-1, :])
 
     handles = [Line2D([], [], color=ORANGE, linewidth=1.5,
                       linestyle=(0, (4.4, 2.6))),
@@ -330,10 +332,13 @@ def draw(wavelengths, cases, columns, error_symbol):
                Line2D([], [], color=BLUE, linewidth=1.8)]
     # Same wording as the 3x3 comparison figures: both curves are responses of
     # a designed structure, not spectra the networks were asked to match.
-    figure.legend(handles, ['Ideal target spectrum', 'Direct Tandem response',
-                            'CVAE-Assisted response'],
+    figure.legend(handles, ['Ideal Target Spectrum', 'Direct Tandem Response',
+                            'CVAE-Assisted Response'],
                   loc='outside lower center', ncol=3, frameon=False,
-                  handlelength=1.8, handletextpad=0.5, columnspacing=1.5,
+                  # The 3x3 figures' handle length and gap. The looser
+                  # 1.8 / 0.5 / 1.5 spacing does not fit three entries at
+                  # title size inside the 11 in canvas.
+                  handlelength=1.3, handletextpad=0.35, columnspacing=1.0,
                   borderaxespad=0.0, labelcolor=DARK)
     return figure
 

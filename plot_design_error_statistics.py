@@ -42,6 +42,10 @@ matplotlib.rcParams.update({
     # figure renders in a visibly different face from its neighbours.
     'font.serif': ['Times New Roman', 'Nimbus Roman', 'Liberation Serif',
                    'DejaVu Serif', 'serif'],
+    # Only the panel letters are sans-serif, in Arial like the letters of the
+    # paper's other figures; Liberation Sans has Arial's metrics.
+    'font.sans-serif': ['Arial', 'Liberation Sans', 'Nimbus Sans',
+                        'DejaVu Sans'],
     'font.size': 16.0,
     'axes.labelsize': 17.0,
     'axes.titlesize': 17.0,
@@ -147,7 +151,8 @@ def draw_paired(axes, direct, assisted, label, limit):
 
 def panel_label(axes, letter):
     # A left-aligned title never collides with the y-axis tick labels.
-    axes.set_title(f'({letter})', loc='left', pad=6.0, color=DARK)
+    axes.set_title(f'({letter})', loc='left', pad=6.0, color=DARK,
+                   fontfamily='sans-serif')
 
 
 def main():
@@ -192,8 +197,8 @@ def main():
                markeredgecolor=ORANGE, markeredgewidth=1.1),
         Line2D([], [], color=BLUE, linewidth=1.55, marker='D', markersize=3.6),
     ]
-    figure.legend(handles, ['Direct inverse design',
-                            'CVAE-Assisted inverse design'],
+    figure.legend(handles, ['Direct Inverse Design',
+                            'CVAE-Assisted Inverse Design'],
                   loc='lower center', ncol=2, frameon=False,
                   bbox_to_anchor=(0.5, 0.005), handlelength=2.9,
                   columnspacing=2.1)
