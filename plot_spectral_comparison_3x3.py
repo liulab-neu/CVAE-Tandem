@@ -20,7 +20,6 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 BLUE = '#0072B2'
 ORANGE = '#D55E00'
 DARK = '#202020'
-GRAY = '#5A5A5A'
 FIGSIZE = (11.0, 8.8)
 FIG_DPI = 600
 
@@ -48,279 +47,26 @@ matplotlib.rcParams.update({
 })
 
 
-# Hand-tuned label positions in data coordinates.  Each entry corresponds
-# to the detected resonances from low to high wavelength.  The layouts are
-# deliberately panel-specific so labels avoid axes, curves, and one another.
-ANNOTATION_LAYOUTS = {
-    # The two labels of the 410 nm panels stack vertically, so the upper one
-    # sits far enough right that its leader passes above the lower label rather
-    # than across the top of it.
-    ('1peak', '410', 'tandem', 'model'): [(455, 0.07, 'left')],
-    ('1peak', '410', 'tandem', 'reference'): [(505, 0.33, 'left')],
-    ('1peak', '410', 'cvae', 'model'): [(455, 0.07, 'left')],
-    ('1peak', '410', 'cvae', 'reference'): [(505, 0.33, 'left')],
-    ('1peak', '530', 'tandem', 'model'): [(495, 0.11, 'right')],
-    ('1peak', '530', 'tandem', 'reference'): [(560, 0.22, 'left')],
-    ('1peak', '530', 'cvae', 'model'): [(500, 0.11, 'right')],
-    ('1peak', '530', 'cvae', 'reference'): [(565, 0.22, 'left')],
-    ('1peak', '610', 'tandem', 'model'): [(580, 0.17, 'right')],
-    ('1peak', '610', 'tandem', 'reference'): [(650, 0.27, 'left')],
-    ('1peak', '610', 'cvae', 'model'): [(575, 0.12, 'right')],
-    ('1peak', '610', 'cvae', 'reference'): [(650, 0.24, 'left')],
-    # Main-text single-notch cases, chosen from the 25-target sweep for a
-    # visible direct-route miss that the CVAE route closes.
-    ('1peak', '470', 'tandem', 'model'): [(520, 0.10, 'left')],
-    ('1peak', '470', 'tandem', 'reference'): [(560, 0.28, 'left')],
-    ('1peak', '470', 'cvae', 'model'): [(520, 0.10, 'left')],
-    ('1peak', '470', 'cvae', 'reference'): [(560, 0.28, 'left')],
-    ('1peak', '550', 'tandem', 'model'): [(500, 0.11, 'right')],
-    ('1peak', '550', 'tandem', 'reference'): [(590, 0.24, 'left')],
-    ('1peak', '550', 'cvae', 'model'): [(500, 0.11, 'right')],
-    ('1peak', '550', 'cvae', 'reference'): [(590, 0.24, 'left')],
-    ('1peak', '630', 'tandem', 'model'): [(590, 0.14, 'right')],
-    ('1peak', '630', 'tandem', 'reference'): [(670, 0.26, 'left')],
-    ('1peak', '630', 'cvae', 'model'): [(590, 0.14, 'right')],
-    ('1peak', '630', 'cvae', 'reference'): [(670, 0.26, 'left')],
-    ('2peak', '430_620', 'tandem', 'model'): [
-        (450, 0.08, 'left'),
-        (600, 0.13, 'right'),
-    ],
-    ('2peak', '430_620', 'tandem', 'reference'): [
-        (490, 0.31, 'left'),
-        (645, 0.28, 'left'),
-    ],
-    ('2peak', '430_620', 'cvae', 'model'): [
-        (470, 0.08, 'left'),
-        (620, 0.12, 'right'),
-    ],
-    ('2peak', '430_620', 'cvae', 'reference'): [
-        (505, 0.28, 'left'),
-        (655, 0.25, 'left'),
-    ],
-    ('2peak', '450_500', 'tandem', 'model'): [
-        (435, 0.32, 'left'),
-        (545, 0.09, 'left'),
-    ],
-    ('2peak', '450_500', 'tandem', 'reference'): [
-        (415, 0.13, 'left'),
-        (585, 0.30, 'left'),
-    ],
-    ('2peak', '450_500', 'cvae', 'model'): [
-        (560, 0.32, 'left'),
-        (660, 0.10, 'left'),
-    ],
-    ('2peak', '450_500', 'cvae', 'reference'): [
-        (560, 0.48, 'left'),
-        (660, 0.26, 'left'),
-    ],
-    ('2peak', '500_600', 'tandem', 'model'): [
-        (470, 0.22, 'right'),
-        (580, 0.20, 'right'),
-    ],
-    ('2peak', '500_600', 'tandem', 'reference'): [
-        (525, 0.35, 'left'),
-        (635, 0.34, 'left'),
-    ],
-    ('2peak', '500_600', 'cvae', 'model'): [
-        (475, 0.12, 'right'),
-        (575, 0.12, 'right'),
-    ],
-    ('2peak', '500_600', 'cvae', 'reference'): [
-        (530, 0.28, 'left'),
-        (635, 0.28, 'left'),
-    ],
-    # Both dips sit within 100 nm of the left edge, so the labels go in the
-    # empty region to the right of 500 nm rather than beside the resonances.
-    ('2peak', '415_480', 'tandem', 'model'): [
-        (525, 0.30, 'left'),
-        (525, 0.12, 'left'),
-    ],
-    ('2peak', '415_480', 'tandem', 'reference'): [
-        (655, 0.30, 'left'),
-        (655, 0.12, 'left'),
-    ],
-    ('2peak', '415_480', 'cvae', 'model'): [
-        (525, 0.30, 'left'),
-        (525, 0.12, 'left'),
-    ],
-    ('2peak', '415_480', 'cvae', 'reference'): [
-        (655, 0.30, 'left'),
-        (655, 0.12, 'left'),
-    ],
-    ('2peak', '450_575', 'tandem', 'model'): [
-        (455, 0.10, 'right'),
-        (595, 0.12, 'left'),
-    ],
-    ('2peak', '450_575', 'tandem', 'reference'): [
-        (430, 0.32, 'left'),
-        (620, 0.30, 'left'),
-    ],
-    ('2peak', '450_575', 'cvae', 'model'): [
-        (455, 0.10, 'right'),
-        (595, 0.12, 'left'),
-    ],
-    ('2peak', '450_575', 'cvae', 'reference'): [
-        (430, 0.32, 'left'),
-        (620, 0.30, 'left'),
-    ],
-    ('2peak', '475_630', 'tandem', 'model'): [
-        (480, 0.10, 'right'),
-        (650, 0.12, 'left'),
-    ],
-    ('2peak', '475_630', 'tandem', 'reference'): [
-        (455, 0.32, 'left'),
-        (675, 0.30, 'left'),
-    ],
-    ('2peak', '475_630', 'cvae', 'model'): [
-        (480, 0.10, 'right'),
-        (665, 0.10, 'left'),
-    ],
-    ('2peak', '475_630', 'cvae', 'reference'): [
-        (455, 0.34, 'left'),
-        (665, 0.34, 'left'),
-    ],
-    # 435/490: the dips are 55 nm apart near the left edge, so the labels
-    # stack just to their right instead of reaching across the panel.
-    ('2peak', '435_490', 'tandem', 'model'): [
-        (455, 0.30, 'left'),
-        (515, 0.12, 'left'),
-    ],
-    ('2peak', '435_490', 'tandem', 'reference'): [
-        (560, 0.42, 'left'),
-        (620, 0.24, 'left'),
-    ],
-    ('2peak', '435_490', 'cvae', 'model'): [
-        (455, 0.30, 'left'),
-        (515, 0.12, 'left'),
-    ],
-    ('2peak', '435_490', 'cvae', 'reference'): [
-        (560, 0.42, 'left'),
-        (620, 0.24, 'left'),
-    ],
-    # 405/580: the dips are far apart, so each label sits beside its own dip.
-    ('2peak', '405_580', 'tandem', 'model'): [
-        (425, 0.12, 'left'),
-        (600, 0.12, 'left'),
-    ],
-    ('2peak', '405_580', 'tandem', 'reference'): [
-        (425, 0.32, 'left'),
-        (620, 0.32, 'left'),
-    ],
-    ('2peak', '405_580', 'cvae', 'model'): [
-        (425, 0.12, 'left'),
-        (600, 0.12, 'left'),
-    ],
-    ('2peak', '405_580', 'cvae', 'reference'): [
-        (425, 0.32, 'left'),
-        (620, 0.32, 'left'),
-    ],
-    # 550/625: both dips sit right of centre, so labels go left of 520 nm.
-    ('2peak', '550_625', 'tandem', 'model'): [
-        (505, 0.12, 'right'),
-        (665, 0.12, 'left'),
-    ],
-    ('2peak', '550_625', 'tandem', 'reference'): [
-        (505, 0.32, 'right'),
-        (665, 0.32, 'left'),
-    ],
-    ('2peak', '550_625', 'cvae', 'model'): [
-        (505, 0.12, 'right'),
-        (665, 0.12, 'left'),
-    ],
-    ('2peak', '550_625', 'cvae', 'reference'): [
-        (505, 0.32, 'right'),
-        (665, 0.32, 'left'),
-    ],
-    # 475/540: the dips are 65 nm apart mid-band, so the labels stack to their
-    # right where the spectrum has recovered.
-    ('2peak', '475_540', 'tandem', 'model'): [
-        (585, 0.30, 'left'),
-        (585, 0.12, 'left'),
-    ],
-    ('2peak', '475_540', 'tandem', 'reference'): [
-        (690, 0.30, 'left'),
-        (690, 0.12, 'left'),
-    ],
-    ('2peak', '475_540', 'cvae', 'model'): [
-        (585, 0.30, 'left'),
-        (585, 0.12, 'left'),
-    ],
-    ('2peak', '475_540', 'cvae', 'reference'): [
-        (690, 0.30, 'left'),
-        (690, 0.12, 'left'),
-    ],
-    # 405/590: widely separated, so each label sits beside its own dip.
-    ('2peak', '405_590', 'tandem', 'model'): [
-        (425, 0.12, 'left'),
-        (615, 0.12, 'left'),
-    ],
-    ('2peak', '405_590', 'tandem', 'reference'): [
-        (425, 0.32, 'left'),
-        (640, 0.32, 'left'),
-    ],
-    ('2peak', '405_590', 'cvae', 'model'): [
-        (425, 0.12, 'left'),
-        (615, 0.12, 'left'),
-    ],
-    ('2peak', '405_590', 'cvae', 'reference'): [
-        (425, 0.32, 'left'),
-        (640, 0.32, 'left'),
-    ],
-    # 500/550: the dips are only 50 nm apart mid-band, so all four labels stack
-    # to their right where the spectrum has recovered.
-    ('2peak', '500_550', 'tandem', 'model'): [
-        (592, 0.30, 'left'),
-        (592, 0.12, 'left'),
-    ],
-    ('2peak', '500_550', 'tandem', 'reference'): [
-        (697, 0.30, 'left'),
-        (697, 0.12, 'left'),
-    ],
-    ('2peak', '500_550', 'cvae', 'model'): [
-        (592, 0.30, 'left'),
-        (592, 0.12, 'left'),
-    ],
-    ('2peak', '500_550', 'cvae', 'reference'): [
-        (697, 0.30, 'left'),
-        (697, 0.12, 'left'),
-    ],
-    # 450/550: 100 nm apart, so each dip keeps its own pair of labels -- the
-    # short-wavelength one to its left, in the band below the rising edge.
-    ('2peak', '450_550', 'tandem', 'model'): [
-        (505, 0.30, 'left'),
-        (612, 0.12, 'left'),
-    ],
-    ('2peak', '450_550', 'tandem', 'reference'): [
-        (400, 0.22, 'left'),
-        (700, 0.28, 'left'),
-    ],
-    ('2peak', '450_550', 'cvae', 'model'): [
-        (505, 0.30, 'left'),
-        (612, 0.12, 'left'),
-    ],
-    ('2peak', '450_550', 'cvae', 'reference'): [
-        (400, 0.22, 'left'),
-        (700, 0.28, 'left'),
-    ],
-    # 500/650: widely separated with a flat plateau between them, so both
-    # labels sit to the left of their own dip inside that plateau.
-    ('2peak', '500_650', 'tandem', 'model'): [
-        (462, 0.14, 'right'),
-        (612, 0.12, 'right'),
-    ],
-    ('2peak', '500_650', 'tandem', 'reference'): [
-        (437, 0.34, 'right'),
-        (587, 0.32, 'right'),
-    ],
-    ('2peak', '500_650', 'cvae', 'model'): [
-        (462, 0.14, 'right'),
-        (612, 0.12, 'right'),
-    ],
-    ('2peak', '500_650', 'cvae', 'reference'): [
-        (437, 0.34, 'right'),
-        (587, 0.32, 'right'),
-    ],
-}
+# Notch-position labels.  Each notch gets a two-line stack set right against
+# it: the reference dip on top and the response dip below, each printed in its
+# own curve's colour.  The colour says which curve a value belongs to and the
+# placement says which notch, so no leader lines are drawn.  The gray labels on
+# long leaders that these replace left both open: a notch's two values looked
+# alike, and the leaders crossed each other and the curves.
+NOTCH_LABEL_SIZE = 14.0
+# Baseline-to-baseline distance of the two lines, in font sizes.
+NOTCH_LABEL_LEADING = 1.15
+# Space kept between a stack and the curves' centre lines, the frame and other
+# stacks.  At 3 pt the 450 nm stack of the 450/550 Direct Tandem panel no
+# longer fits between its two notches; 2.5 pt still leaves white space past
+# the curves' own line width.
+NOTCH_LABEL_CLEARANCE_PT = 2.5
+# A stack further than this from its notch no longer reads as that notch's.
+NOTCH_LABEL_REACH_NM = 40.0
+# Baselines tried for the lower line, lowest first, in transmittance.
+NOTCH_LABEL_BASELINES = (0.05, 0.10, 0.15, 0.20, 0.25, 0.30)
+# Height of a digit above its baseline, in font sizes (Times and Nimbus Roman).
+DIGIT_HEIGHT = 0.68
 
 
 def load_columns(path):
@@ -443,70 +189,183 @@ def resonance_indices(wavelengths, response, count):
     return np.sort(selected)
 
 
-def annotate_resonances(
+def curve_spans(wavelengths, curves, low, high):
+    """Wavelength intervals over which any of the curves enters [low, high]."""
+    blocked = np.zeros(len(wavelengths) - 1, dtype=bool)
+    for curve in curves:
+        # A segment enters the band if its two ends straddle or touch it, so a
+        # steep wall that jumps across the band between samples still counts.
+        blocked |= (
+            (np.minimum(curve[:-1], curve[1:]) <= high)
+            & (np.maximum(curve[:-1], curve[1:]) >= low)
+        )
+    edges = np.flatnonzero(np.diff(np.concatenate(([0], blocked, [0]))))
+    return [
+        (wavelengths[begin], wavelengths[end])
+        for begin, end in zip(edges[::2], edges[1::2])
+    ]
+
+
+def nearest_clear_anchor(rows, start, pad, x_min, x_max, side):
+    """Closest shared anchor beside ``start`` at which every row is clear.
+
+    Each row is ``(width, spans)``: its text width and the intervals blocked
+    at its own height.  On the right the anchor is the rows' common left edge,
+    on the left their common right edge, matching the text alignment used for
+    that side.  Checking the rows separately rather than one box around both
+    matters between two notches, where the open space narrows with height.
+    """
+    def is_clear(anchor):
+        for width, spans in rows:
+            left, right = ((anchor - pad, anchor + width + pad)
+                           if side == 'right'
+                           else (anchor - width - pad, anchor + pad))
+            if left < x_min or right > x_max:
+                return False
+            if any(begin < right and end > left for begin, end in spans):
+                return False
+        return True
+
+    if side == 'right':
+        candidates = sorted({start} | {
+            end + pad for _, spans in rows for _, end in spans
+            if end + pad > start
+        })
+    else:
+        candidates = sorted({start} | {
+            begin - pad for _, spans in rows for begin, _ in spans
+            if begin - pad < start
+        }, reverse=True)
+    for anchor in candidates:
+        if is_clear(anchor):
+            return anchor
+    return None
+
+
+def label_notches(
     ax,
+    renderer,
     wavelengths,
+    reference,
     response,
     count,
-    color,
-    positions,
-    display_values=None,
+    reference_values=None,
 ):
-    indices = resonance_indices(wavelengths, response, count)
-    if len(positions) != len(indices):
-        raise ValueError(
-            f'Expected {len(indices)} annotation positions, got '
-            f'{len(positions)}.'
-        )
-    if display_values is not None and len(display_values) != len(indices):
-        raise ValueError(
-            f'Expected {len(indices)} annotation values, got '
-            f'{len(display_values)}.'
-        )
-    for peak_index, sample_index in enumerate(indices):
-        x_value = float(wavelengths[sample_index])
-        y_value = float(response[sample_index])
-        label = (
-            f'{x_value:.1f}'
-            if display_values is None
-            else f'{float(display_values[peak_index]):g}'
-        )
+    """Mark each dip and print its position beside its notch.
+
+    ``reference_values`` replaces the measured reference positions: the ideal
+    target is drawn on the CST grid, so its dip lands on the nearest sample
+    (610.2 nm) rather than on the requested design wavelength (610 nm).
+    """
+    wavelengths = np.asarray(wavelengths, dtype=float)
+    curves = (np.asarray(reference, dtype=float),
+              np.asarray(response, dtype=float))
+    dips = [resonance_indices(wavelengths, curve, count) for curve in curves]
+    for indices, curve, color in zip(dips, curves, (ORANGE, BLUE)):
         ax.scatter(
-            x_value,
-            y_value,
+            wavelengths[indices],
+            curve[indices],
             s=16,
             color=color,
             edgecolors='white',
             linewidths=0.55,
             zorder=5,
         )
-        label_x, label_y, horizontal_alignment = positions[peak_index]
-        ax.annotate(
-            label,
-            xy=(x_value, y_value),
-            xytext=(label_x, label_y),
-            textcoords='data',
-            ha=horizontal_alignment,
-            va='center',
-            color=GRAY,
-            fontsize=16.0,
-            fontweight='medium',
-            bbox=dict(
-                boxstyle='square,pad=0.04',
-                facecolor='white',
-                edgecolor='none',
-                alpha=0.96,
-            ),
-            arrowprops=dict(
-                arrowstyle='-',
-                color=GRAY,
-                linewidth=0.55,
-                shrinkA=1.5,
-                shrinkB=2.0,
-            ),
-            annotation_clip=True,
-            zorder=6,
+
+    # Points to data units, from the axes' size on the canvas.
+    frame = ax.get_window_extent(renderer)
+    x_min, x_max = ax.get_xlim()
+    y_min, y_max = ax.get_ylim()
+    pixels_per_point = ax.figure.dpi / 72.0
+    nm_per_point = (x_max - x_min) / frame.width * pixels_per_point
+    t_per_point = (y_max - y_min) / frame.height * pixels_per_point
+    pad_x = NOTCH_LABEL_CLEARANCE_PT * nm_per_point
+    pad_y = NOTCH_LABEL_CLEARANCE_PT * t_per_point
+    line_step = NOTCH_LABEL_LEADING * NOTCH_LABEL_SIZE * t_per_point
+    digit_height = DIGIT_HEIGHT * NOTCH_LABEL_SIZE * t_per_point
+
+    occupied = []
+    for notch in range(count):
+        reference_x = float(wavelengths[dips[0][notch]])
+        response_x = float(wavelengths[dips[1][notch]])
+        reference_text = (
+            f'{reference_x:.1f}'
+            if reference_values is None
+            else f'{float(reference_values[notch]):g}'
         )
+        texts = [
+            ax.text(
+                0.0,
+                0.0,
+                label,
+                color=color,
+                fontsize=NOTCH_LABEL_SIZE,
+                va='baseline',
+                zorder=6,
+            )
+            for label, color in (
+                (reference_text, ORANGE),
+                (f'{response_x:.1f}', BLUE),
+            )
+        ]
+        widths = [
+            text.get_window_extent(renderer).width
+            / pixels_per_point * nm_per_point
+            for text in texts
+        ]
+
+        # A lone notch, and the longer-wavelength one of a pair, is labelled
+        # on its right and the shorter one of a pair on its left, so the two
+        # stacks take the outer sides, where the spectrum is open.  A notch
+        # with no room there (450 nm, against the frame) takes the other side.
+        sides = ('left', 'right') if notch < count - 1 else ('right', 'left')
+        placement = None
+        for side in sides:
+            start = (max(reference_x, response_x) if side == 'right'
+                     else min(reference_x, response_x))
+            for baseline in NOTCH_LABEL_BASELINES:
+                rows = []
+                for width, row_baseline in zip(
+                    widths, (baseline + line_step, baseline)
+                ):
+                    low = row_baseline - pad_y
+                    high = row_baseline + digit_height + pad_y
+                    spans = curve_spans(wavelengths, curves, low, high)
+                    spans += [
+                        (left, right)
+                        for left, right, bottom, top in occupied
+                        if bottom < high and top > low
+                    ]
+                    rows.append((width, spans))
+                anchor = nearest_clear_anchor(
+                    rows, start, pad_x, x_min, x_max, side
+                )
+                if (anchor is not None
+                        and abs(anchor - start) <= NOTCH_LABEL_REACH_NM):
+                    placement = side, anchor, baseline
+                    break
+            if placement is not None:
+                break
+        if placement is None:
+            raise ValueError(
+                f'No room beside the notch at {response_x:.1f} nm for its '
+                f'labels.'
+            )
+
+        side, anchor, baseline = placement
+        alignment = 'left' if side == 'right' else 'right'
+        for text, width, row_baseline in zip(
+            texts, widths, (baseline + line_step, baseline)
+        ):
+            text.set_position((anchor, row_baseline))
+            text.set_horizontalalignment(alignment)
+            left = anchor if side == 'right' else anchor - width
+            occupied.append((
+                left - pad_x,
+                left + width + pad_x,
+                row_baseline - pad_y,
+                row_baseline + digit_height + pad_y,
+            ))
 
 
 def style_axis(ax):
@@ -563,8 +422,8 @@ def create_figure(peak_kind):
     methods = ('tandem', 'cvae', 'cst')
     column_titles = (
         'Direct Tandem',
-        'CVAE-assisted Tandem',
-        'CST validation',
+        'CVAE-Assisted Tandem',
+        'CST Validation',
     )
     reference_labels = ('Ideal target spectrum', 'CVAE generated spectrum',
                         'CST simulated spectrum')
@@ -576,6 +435,17 @@ def create_figure(peak_kind):
         sharex=True,
         sharey=True,
     )
+    # Set before anything is drawn: the notch labels are fitted against the
+    # axes' final size on the canvas.
+    fig.subplots_adjust(
+        left=0.075,
+        right=0.985,
+        bottom=0.075,
+        top=0.875,
+        wspace=0.24,
+        hspace=0.22,
+    )
+    renderer = fig.canvas.get_renderer()
     for row, (case, row_label) in enumerate(zip(cases, row_labels)):
         requested_resonances = tuple(
             float(value) for value in case.split('_')
@@ -613,78 +483,68 @@ def create_figure(peak_kind):
             )
             style_axis(ax)
             if method != 'cst':
-                model_layout = ANNOTATION_LAYOUTS[
-                    (peak_kind, case, method, 'model')
-                ]
-                reference_layout = ANNOTATION_LAYOUTS[
-                    (peak_kind, case, method, 'reference')
-                ]
-                annotate_resonances(
+                label_notches(
                     ax,
+                    renderer,
                     wavelengths,
                     second_curve,
+                    first_curve,
                     resonance_count,
-                    ORANGE,
-                    reference_layout,
                     # The Direct-Tandem reference is the analytic ideal target,
                     # so it carries the requested design wavelengths.  The CVAE
                     # reference is a generated, physically realisable spectrum,
                     # so it carries its own resonance positions.
-                    display_values=(
+                    reference_values=(
                         requested_resonances if method == 'tandem' else None
                     ),
                 )
-                annotate_resonances(
-                    ax,
-                    wavelengths,
-                    first_curve,
-                    resonance_count,
-                    BLUE,
-                    model_layout,
-                )
-    fig.subplots_adjust(
-        left=0.075,
-        right=0.985,
-        bottom=0.075,
-        top=0.875,
-        wspace=0.24,
-        hspace=0.22,
-    )
-    fig.supxlabel(
-        'Wavelength (nm)',
-        x=0.53,
-        y=0.012,
-        fontsize=16.0,
-        color=DARK,
-    )
-    fig.supylabel(
-        'Transmittance',
-        x=0.012,
-        y=0.475,
-        fontsize=16.0,
-        color=DARK,
-    )
+
+    # Axis labels go on every panel of the left column and bottom row rather
+    # than once for the whole grid.
+    for ax in axes[:, 0]:
+        ax.set_ylabel('Transmittance', fontsize=16.0, color=DARK)
+    for ax in axes[-1, :]:
+        ax.set_xlabel('Wavelength (nm)', fontsize=16.0, color=DARK)
+    fig.align_ylabels(axes[:, 0])
+    fig.align_xlabels(axes[-1, :])
 
     column_legend_labels = (
         ('Ideal target spectrum', 'Direct Tandem response'),
-        ('CVAE generated spectrum', 'CVAE-assisted response'),
+        ('CVAE generated spectrum', 'CVAE-Assisted response'),
         ('CST simulated spectrum', 'Final network response'),
     )
     orange_handle = Line2D(
         [], [], color=ORANGE, linewidth=1.15, linestyle=(0, (4, 2.2))
     )
     blue_handle = Line2D([], [], color=BLUE, linewidth=1.35)
+    # Panel letters sit at the left edge of each column's labels, on the
+    # column titles' line: same size, same top, so they read as one row.
+    fig.canvas.draw()
+    to_figure = fig.transFigure.inverted()
+    title_top = 0.975
     for column, labels in enumerate(column_legend_labels):
         position = axes[0, column].get_position()
         center_x = 0.5 * (position.x0 + position.x1)
         fig.text(
             center_x,
-            0.975,
+            title_top,
             column_titles[column],
             ha='center',
             va='top',
             fontsize=16.0,
             fontweight='bold',
+            color=DARK,
+        )
+        column_left = min(
+            ax.get_tightbbox(renderer).x0 for ax in axes[:, column]
+        )
+        fig.text(
+            to_figure.transform((column_left, 0.0))[0],
+            title_top,
+            f'({"abc"[column]})',
+            ha='left',
+            va='top',
+            fontsize=16.0,
             color=DARK,
         )
         fig.legend(
