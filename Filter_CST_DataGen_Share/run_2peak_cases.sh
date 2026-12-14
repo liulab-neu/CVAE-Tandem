@@ -19,7 +19,7 @@
 #   ./run_2peak_cases.sh --jobs 4                  # 4 concurrent CST sessions
 #   ./run_2peak_cases.sh --angles "0 10 20 30 40 50 60"
 #   ./run_2peak_cases.sh --methods "cvae tandem" --jobs 4
-#   ./run_2peak_cases.sh --cases "430_620 500_600"
+#   ./run_2peak_cases.sh --cases "450_550 500_650"
 
 set -euo pipefail
 
