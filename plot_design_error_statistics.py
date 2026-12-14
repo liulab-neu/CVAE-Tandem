@@ -4,7 +4,7 @@
 Every target the structure family can actually reach is designed twice: once
 by feeding the ideal Lorentzian target straight to the inverse network (ITS)
 and once through a CVAE-generated realisable target (CTS).  The empirical CDFs
-and the per-target scatter together show that the CVAE-assisted route wins
+and the per-target scatter together show that the CVAE-Assisted route wins
 across the band rather than at a few favourable wavelengths.
 
 Inputs are the sweep dumps produced by sweep_single.py / sweep_pairs.py.
@@ -115,7 +115,7 @@ def annotate(axes, direct, assisted):
 
 
 def draw_paired(axes, direct, assisted, label, limit):
-    """Each target once: below the diagonal the CVAE-assisted route wins.
+    """Each target once: below the diagonal the CVAE-Assisted route wins.
 
     With 55 pairs the stem layout used for the single-notch case turns into a
     thicket, and the count of wins is what the panel has to convey.
@@ -138,7 +138,7 @@ def draw_paired(axes, direct, assisted, label, limit):
     # The quantity is already named in the companion ECDF panel, so short
     # labels here keep the equal-aspect box from crowding the row above.
     axes.set_xlabel(f'Direct {label}')
-    axes.set_ylabel(f'CVAE-assisted {label}')
+    axes.set_ylabel(f'CVAE-Assisted {label}')
     axes.xaxis.labelpad = 2.0
     axes.grid(True, color='#DDDDDD', linewidth=0.55)
     axes.set_axisbelow(True)
@@ -193,7 +193,7 @@ def main():
         Line2D([], [], color=BLUE, linewidth=1.55, marker='D', markersize=3.6),
     ]
     figure.legend(handles, ['Direct inverse design',
-                            'CVAE-assisted inverse design'],
+                            'CVAE-Assisted inverse design'],
                   loc='lower center', ncol=2, frameon=False,
                   bbox_to_anchor=(0.5, 0.005), handlelength=2.9,
                   columnspacing=2.1)

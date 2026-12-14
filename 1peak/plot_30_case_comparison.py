@@ -152,7 +152,7 @@ def create_comparison_plots(
         linewidth=1.45,
         linestyle=(0, (4, 2.4)),
         dash_capstyle='round',
-        label=f'CVAE-assisted Tandem (MAE = {cvae_mae:.2f} nm)',
+        label=f'CVAE-Assisted Tandem (MAE = {cvae_mae:.2f} nm)',
         zorder=4,
     )
     max_error = float(
@@ -201,7 +201,7 @@ def create_comparison_plots(
         markersize=1.9,
         markeredgewidth=0,
         dash_capstyle='round',
-        label='CVAE-assisted Tandem',
+        label='CVAE-Assisted Tandem',
         zorder=4,
     )
     x_padding = 0.015 * (

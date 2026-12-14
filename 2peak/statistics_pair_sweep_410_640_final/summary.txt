@@ -1,4 +1,4 @@
-Dual-peak 30-case Direct Tandem vs CVAE-assisted Tandem
+Dual-peak 30-case Direct Tandem vs CVAE-Assisted Tandem
 ========================================================
 
 target_design	6_midpoints_x_5_separations
@@ -47,7 +47,7 @@ within_2nm_rate	6.6666666667e-02
 within_3nm_count	6
 within_3nm_rate	2.0000000000e-01
 
-[CVAE-assisted Tandem]
+[CVAE-Assisted Tandem]
 detected_count	30
 detection_success_rate	1.0000000000e+00
 emax_mean_nm	3.7760721842e+00

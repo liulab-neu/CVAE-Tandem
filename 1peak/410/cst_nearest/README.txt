@@ -2,7 +2,7 @@ Nearest-neighbour comparison, not a simulation of the design.
 
 plot_cst_nearest_single.py does not run CST on the predicted structure.  It
 searches the 1312-sample CST dataset for the angle-averaged spectrum with the
-smallest full-spectrum MSE against the CVAE-assisted network response, and
+smallest full-spectrum MSE against the CVAE-Assisted network response, and
 reports that spectrum.  The structure it belongs to is therefore close to, but
 not equal to, the design.
 

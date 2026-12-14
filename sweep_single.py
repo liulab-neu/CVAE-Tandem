@@ -3,7 +3,7 @@
 
 The single-notch half of what ``plot_design_error_statistics.py`` consumes:
 one row per target wavelength carrying the direct route (the ideal Lorentzian
-straight into the inverse network) and the CVAE-assisted route (a generated
+straight into the inverse network) and the CVAE-Assisted route (a generated
 realisable target, then selection).
 
 Like ``sweep_pairs.py`` this is a reconstruction -- the script that wrote the
@@ -132,15 +132,15 @@ def main(argv=None):
     print(f'\nwrote {output}')
     print(f'targets                {len(rows)}')
     print(f'mean abs(dlambda)      direct {direct_errors.mean():.2f} nm   '
-          f'CVAE-assisted {assisted_errors.mean():.2f} nm')
+          f'CVAE-Assisted {assisted_errors.mean():.2f} nm')
     print(f'median                 direct {np.median(direct_errors):.2f} nm   '
-          f'CVAE-assisted {np.median(assisted_errors):.2f} nm')
+          f'CVAE-Assisted {np.median(assisted_errors):.2f} nm')
     print(f'CVAE better in         '
           f'{int((assisted_errors < direct_errors).sum())}/{len(rows)}')
 
     print('\nadmissibility (the double-notch conditions that apply to one '
           'resonance):')
-    for key, label in (('its', 'direct'), ('cts', 'CVAE-assisted')):
+    for key, label in (('its', 'direct'), ('cts', 'CVAE-Assisted')):
         passed = [row[key] for row in rows if row[key]['shape_gate_passed']]
         ratios = np.array([row[key]['width_ratio'] for row in rows])
         print(f'   {label}:')

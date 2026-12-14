@@ -48,7 +48,7 @@ PPT_ORANGE = '#ED7D31'
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
         description=(
-            'Run direct Tandem and/or CVAE-assisted Tandem for a two-'
+            'Run Direct Tandem and/or CVAE-Assisted Tandem for a two-'
             'resonance target and save paper-ready plots, data, results, '
             'and structures.'
         )
@@ -726,7 +726,7 @@ def main(argv=None):
             args.n_candidates,
         )
         print(
-            'CVAE-assisted Tandem: '
+            'CVAE-Assisted Tandem: '
             f'candidate={selected["selected_index"]}, '
             f'peaks={final_detection.wavelengths}, '
             f'Emax={final_metrics["max_absolute_error_nm"]:.4f} nm'

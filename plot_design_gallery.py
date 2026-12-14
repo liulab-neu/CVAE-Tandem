@@ -4,7 +4,7 @@
 The 3x3 figures in the main text show three cases each; a reviewer will
 reasonably ask whether those three are representative.  This lays out a wide
 span of targets under the same two routes, so the reader can see the direct
-route's miss and the CVAE-assisted correction across the whole reachable band
+route's miss and the CVAE-Assisted correction across the whole reachable band
 rather than at three hand-picked points.
 
 Responses are computed in memory: writing a full design directory per case
@@ -331,7 +331,7 @@ def draw(wavelengths, cases, columns, error_symbol):
     # Same wording as the 3x3 comparison figures: both curves are responses of
     # a designed structure, not spectra the networks were asked to match.
     figure.legend(handles, ['Ideal target spectrum', 'Direct Tandem response',
-                            'CVAE-assisted response'],
+                            'CVAE-Assisted response'],
                   loc='outside lower center', ncol=3, frameon=False,
                   handlelength=1.8, handletextpad=0.5, columnspacing=1.5,
                   borderaxespad=0.0, labelcolor=DARK)

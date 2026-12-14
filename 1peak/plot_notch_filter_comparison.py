@@ -140,7 +140,7 @@ def load_current_metrics():
                 {
                     "filter_type": "single",
                     "target_wavelength_or_pair_nm": case,
-                    "method": "CVAE-assisted Tandem",
+                    "method": "CVAE-Assisted Tandem",
                     "target_peak1_nm": cvae_target,
                     "target_peak2_nm": np.nan,
                     "predicted_peak1_nm": cvae_prediction,
@@ -240,7 +240,7 @@ def load_current_metrics():
                 {
                     "filter_type": "double",
                     "target_wavelength_or_pair_nm": label,
-                    "method": "CVAE-assisted Tandem",
+                    "method": "CVAE-Assisted Tandem",
                     "target_peak1_nm": cvae_targets[0],
                     "target_peak2_nm": cvae_targets[1],
                     "predicted_peak1_nm": cvae_predictions[0],
@@ -466,7 +466,7 @@ def create_figure(metrics):
     )
     fig.legend(
         legend_handles,
-        ("Direct Tandem", "CVAE-assisted Tandem"),
+        ("Direct Tandem", "CVAE-Assisted Tandem"),
         loc="upper center",
         bbox_to_anchor=(0.5, 0.985),
         ncol=2,
@@ -487,9 +487,9 @@ def main() -> None:
     plt.close(figure)
 
     print("Single-notch Direct Tandem:", metrics["single_direct"])
-    print("Single-notch CVAE-assisted:", metrics["single_cvae"])
+    print("Single-notch CVAE-Assisted:", metrics["single_cvae"])
     print("Double-notch Direct Tandem:", metrics["dual_direct"])
-    print("Double-notch CVAE-assisted:", metrics["dual_cvae"])
+    print("Double-notch CVAE-Assisted:", metrics["dual_cvae"])
     print(f"Saved: {data_path}")
     for path in figure_paths:
         print(f"Saved: {path}")

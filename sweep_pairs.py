@@ -3,7 +3,7 @@
 
 ``plot_design_error_statistics.py`` needs one row per target pair, carrying the
 result of the direct route (ideal target straight into the inverse network) and
-of the CVAE-assisted route (a generated realisable target, then selection).
+of the CVAE-Assisted route (a generated realisable target, then selection).
 The script that produced the archived ``figures/pair_bn.json`` is no longer in
 the repository, so this rebuilds it from the current models.
 
@@ -210,9 +210,9 @@ def main(argv=None):
     print(f'\nall designs ({len(usable)}/{len(rows)} pairs where both routes '
           f'resolve two notches)')
     print(f'   mean sum|dlambda|   direct {direct_errors.mean():6.2f} nm   '
-          f'CVAE-assisted {assisted_errors.mean():6.2f} nm')
+          f'CVAE-Assisted {assisted_errors.mean():6.2f} nm')
     print(f'   median              direct {np.median(direct_errors):6.2f} nm   '
-          f'CVAE-assisted {np.median(assisted_errors):6.2f} nm')
+          f'CVAE-Assisted {np.median(assisted_errors):6.2f} nm')
     print(f'   CVAE better in      '
           f'{int((assisted_errors < direct_errors).sum())}/{len(usable)}')
 
@@ -220,7 +220,7 @@ def main(argv=None):
     # design exists either way, and for the direct route -- which has no
     # selection step -- its failures are its result.
     print('\nadmissibility (the manuscript\'s four conditions):')
-    for key, label in (('its', 'direct'), ('cts', 'CVAE-assisted')):
+    for key, label in (('its', 'direct'), ('cts', 'CVAE-Assisted')):
         resolved = [row[key] for row in rows if row[key]]
         admissible = [r for r in resolved if r['shape_gate_passed']]
         errors = np.array([r['error_sum'] for r in admissible])

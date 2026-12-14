@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare Direct Tandem and CVAE-assisted Tandem on 30 dual-peak cases.
+"""Compare Direct Tandem and CVAE-Assisted Tandem on 30 dual-peak cases.
 
 The target set is a deterministic 6 x 5 factorial design:
 
@@ -71,7 +71,7 @@ matplotlib.rcParams.update({
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
         description=(
-            'Evaluate Direct Tandem and CVAE-assisted Tandem on a '
+            'Evaluate Direct Tandem and CVAE-Assisted Tandem on a '
             'deterministic 30-case dual-resonance grid. The script does '
             'not run CST and stores every result in one output folder.'
         )
@@ -721,7 +721,7 @@ def write_summary(output_dir, args, device, rows):
 
     with open(path, 'w', encoding='utf-8') as summary_file:
         summary_file.write(
-            'Dual-peak 30-case Direct Tandem vs CVAE-assisted Tandem\n'
+            'Dual-peak 30-case Direct Tandem vs CVAE-Assisted Tandem\n'
         )
         summary_file.write(
             '========================================================\n\n'
@@ -788,7 +788,7 @@ def write_summary(output_dir, args, device, rows):
 
         for title, result in (
             ('Direct Tandem', direct),
-            ('CVAE-assisted Tandem', cvae),
+            ('CVAE-Assisted Tandem', cvae),
         ):
             summary_file.write(f'\n[{title}]\n')
             for key, value in result.items():
@@ -825,7 +825,7 @@ def save_ecdf_data(output_dir, rows):
         ])
         for method, key in (
             ('Direct_Tandem', 'direct_emax_nm'),
-            ('CVAE_assisted_Tandem', 'cvae_emax_nm'),
+            ('CVAE_Assisted_Tandem', 'cvae_emax_nm'),
         ):
             values = np.sort(finite_values(rows, key))
             for rank, value in enumerate(values, start=1):
@@ -862,7 +862,7 @@ def save_ecdf_figure(output_dir, rows):
     for label, key, color, linestyle in (
         ('Direct Tandem', 'direct_emax_nm', DIRECT_COLOR, '-'),
         (
-            'CVAE-assisted Tandem',
+            'CVAE-Assisted Tandem',
             'cvae_emax_nm',
             CVAE_COLOR,
             (0, (4, 2.2)),
@@ -980,7 +980,7 @@ def save_heatmap_figure(output_dir, direct_grid, cvae_grid):
     images = []
     for ax, grid, title in (
         (axes[0], direct_grid, 'Direct Tandem'),
-        (axes[1], cvae_grid, 'CVAE-assisted Tandem'),
+        (axes[1], cvae_grid, 'CVAE-Assisted Tandem'),
     ):
         image = ax.imshow(
             np.ma.masked_invalid(grid),

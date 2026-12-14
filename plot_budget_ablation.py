@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Is the CVAE-assisted gain the generative model or just the search?
+"""Is the CVAE-Assisted gain the generative model or just the search?
 
 The two routes in the main text do not get the same resources: the direct route
-receives one analytic target, the CVAE-assisted route fifty candidates and a
+receives one analytic target, the CVAE-Assisted route fifty candidates and a
 selection rule.  This gives the direct route the same budget -- fifty analytic
 targets perturbed over the width, depth and baseline the training set actually
 spans -- and puts both through the same admissibility conditions and ordering.
