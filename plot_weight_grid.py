@@ -34,6 +34,11 @@ from matplotlib.colors import LogNorm
 DARK = '#202020'
 FIGSIZE = (7.4, 3.4)
 FIG_DPI = 600
+PAD_INCHES = 0.04
+# Panel letters take the same share of the saved figure's width as those of
+# Figs. 3 and 4 (16 pt on 778.88 pt), so every letter prints at one size once
+# each figure is scaled to the text width.
+LETTER_SHARE = 16.0 / 778.88
 
 # What the cells can report, with the scaling and the number format each one
 # needs: the MSE runs from 3e-5 to 7e-2, which is unreadable printed raw.
@@ -61,6 +66,10 @@ matplotlib.rcParams.update({
     # silently falls back to DejaVu Serif.
     'font.serif': ['Times New Roman', 'Nimbus Roman', 'Liberation Serif',
                    'STIXGeneral', 'DejaVu Serif', 'serif'],
+    # Only the panel letters are sans-serif, in Arial like the letters of the
+    # paper's other figures; Liberation Sans has Arial's metrics.
+    'font.sans-serif': ['Arial', 'Liberation Sans', 'Nimbus Sans',
+                        'DejaVu Sans'],
     'font.size': 16.0,
     'axes.labelsize': 17.0,
     'axes.titlesize': 17.0,
@@ -135,13 +144,36 @@ def load(path, keys, scale):
             for r in rows]
 
 
+def row_letters(figure, axes):
+    """Panel letters down the left edge, one per row: each row is a metric.
+
+    They sit at the left edge of the y labels.  (a) is level with the column
+    titles and every other letter with the top of its row, where they had
+    been placed by hand in the manuscript.
+    """
+    figure.canvas.draw()
+    renderer = figure.canvas.get_renderer()
+    # The saved width, which bbox_inches='tight' crops to the content.
+    width_pt = (figure.get_tightbbox(renderer).width + 2 * PAD_INCHES) * 72.0
+    for row, panel in enumerate(axes[:, 0]):
+        anchor = panel.title if row == 0 and panel.get_title() else panel
+        # Positioned on the y label and the title themselves, not on
+        # coordinates measured here: the raster and vector outputs set text a
+        # little differently, and a letter fixed in figure coordinates stuck
+        # out past the label in some of them and widened the canvas.
+        panel.annotate(f'({chr(ord("a") + row)})', xy=(0.0, 1.0),
+                       xycoords=(panel.yaxis.label, anchor),
+                       ha='left', va='top', fontsize=LETTER_SHARE * width_pt,
+                       fontfamily='sans-serif', color=DARK)
+
+
 def save(figure, stem):
     for suffix, options in (('.tiff', {'dpi': FIG_DPI,
                                        'pil_kwargs': {'compression': 'tiff_lzw'}}),
                             ('.pdf', {}), ('.svg', {}),
                             ('.png', {'dpi': FIG_DPI})):
-        figure.savefig(stem + suffix, bbox_inches='tight', pad_inches=0.04,
-                       facecolor='white', **options)
+        figure.savefig(stem + suffix, bbox_inches='tight',
+                       pad_inches=PAD_INCHES, facecolor='white', **options)
     print(f'Saved: {stem}.{{tiff,pdf,svg,png}}')
 
 
@@ -221,8 +253,9 @@ def by_case(entries, stem):
             position = axes[row, 0].get_position()
             bar = figure.add_axes([0.875, position.y0, 0.016, position.height])
             figure.colorbar(image, cax=bar).set_label(metric['label'])
-        figure.suptitle(f'{case.capitalize()}-notch system', y=0.965,
+        figure.suptitle(f'{case.capitalize()}-notch structure', y=0.965,
                         fontweight='bold', color=DARK)
+        row_letters(figure, axes)
         save(figure, f'{stem}_{case}')
 
 

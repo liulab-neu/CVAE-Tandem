@@ -38,6 +38,10 @@ GRAY = '#8A8A8A'
 FIG_DPI = 600
 FIG_WIDTH = 11.0
 BASE_FONT = 16.0
+# Panel letters take the same share of the saved figure's width as those of
+# Figs. 3 and 4 (16 pt on 778.88 pt), so every letter prints at one size once
+# each figure is scaled to the text width.
+LETTER_SHARE = 16.0 / 778.88
 
 # The twelve-target sweep of Fig. S4 rather than the three cases of the main
 # text: three points cannot settle whether the advantage is systematic.
@@ -61,6 +65,10 @@ FIGURE_STYLE = {
     'font.family': 'serif',
     'font.serif': ['Times New Roman', 'Nimbus Roman', 'Liberation Serif',
                    'STIXGeneral', 'DejaVu Serif', 'serif'],
+    # Only the panel letters are sans-serif, in Arial like the letters of the
+    # paper's other figures; Liberation Sans has Arial's metrics.
+    'font.sans-serif': ['Arial', 'Liberation Sans', 'Nimbus Sans',
+                        'DejaVu Sans'],
     'font.size': BASE_FONT,
     'axes.labelsize': BASE_FONT + 1.0,
     'axes.titlesize': BASE_FONT + 1.0,
@@ -321,7 +329,9 @@ def draw(data):
         # Headroom for the legend, which sits inside the axes: at 1.1 the tallest
         # bars ran through it.
         axes.set_ylim(0, np.nanmax([v.max() for v, _, _ in series]) * 1.42)
-        axes.set_title(title, pad=6.0, color=DARK, fontsize=BASE_FONT)
+        # The top tick label sits on the top spine; at a 6 pt pad the panel
+        # letter, level with this title, touched it.
+        axes.set_title(title, pad=12.0, color=DARK, fontsize=BASE_FONT)
         axes.set_ylabel(ylabel)
         axes.tick_params(axis='x', length=0.0, pad=6.0)
         axes.tick_params(axis='y', which='major', direction='in', length=4.3,
@@ -334,8 +344,21 @@ def draw(data):
                     handletextpad=0.5, labelspacing=0.25,
                     fontsize=BASE_FONT - 3.0, labelcolor=DARK)
 
-    panels[0].set_xlabel('Requested wavelength (nm)')
-    panels[1].set_xlabel('Requested wavelength pair (nm)')
+    panels[0].set_xlabel('Target wavelength (nm)')
+    panels[1].set_xlabel('Target wavelength pair (nm)')
+
+    # Panel letters at the left edge of the y labels, each level with its
+    # panel's title.  They are placed on those two artists, so they follow
+    # the constrained layout, and kept out of it, so it does not make room
+    # for them.
+    for index, axes in enumerate(panels):
+        letter = axes.annotate(
+            f'({"ab"[index]})', xy=(0.0, 1.0),
+            xycoords=(axes.yaxis.label, axes.title), ha='left', va='top',
+            # Saved without cropping, so the width is the figure's.
+            fontsize=LETTER_SHARE * figure.get_figwidth() * 72.0,
+            fontfamily='sans-serif', color=DARK)
+        letter.set_in_layout(False)
     return figure
 
 

@@ -21,6 +21,11 @@ DARK = '#202020'
 SPINE = '#4B4B4B'
 FIGSIZE = (11.0, 6.6)
 FIG_DPI = 600
+PAD_INCHES = 0.04
+# Panel letters take the same share of the saved figure's width as those of
+# Figs. 3 and 4 (16 pt on 778.88 pt), so every letter prints at one size once
+# each figure is scaled to the text width.
+LETTER_SHARE = 16.0 / 778.88
 
 
 matplotlib.rcParams.update({
@@ -29,6 +34,10 @@ matplotlib.rcParams.update({
     # back to DejaVu Serif and the figure stops matching the others.
     'font.serif': ['Times New Roman', 'Nimbus Roman', 'Liberation Serif',
                    'STIXGeneral', 'DejaVu Serif', 'serif'],
+    # Only the panel letters are sans-serif, in Arial like the letters of the
+    # paper's other figures; Liberation Sans has Arial's metrics.
+    'font.sans-serif': ['Arial', 'Liberation Sans', 'Nimbus Sans',
+                        'DejaVu Sans'],
     'font.size': 16.0,
     'axes.labelsize': 17.0,
     'axes.titlesize': 17.0,
@@ -134,27 +143,27 @@ def save_figure(fig, output_dir, output_stem):
         tiff_path,
         dpi=FIG_DPI,
         bbox_inches='tight',
-        pad_inches=0.04,
+        pad_inches=PAD_INCHES,
         facecolor='white',
         pil_kwargs={'compression': 'tiff_lzw'},
     )
     fig.savefig(
         pdf_path,
         bbox_inches='tight',
-        pad_inches=0.04,
+        pad_inches=PAD_INCHES,
         facecolor='white',
     )
     fig.savefig(
         svg_path,
         bbox_inches='tight',
-        pad_inches=0.04,
+        pad_inches=PAD_INCHES,
         facecolor='white',
     )
     fig.savefig(
         png_path,
         dpi=FIG_DPI,
         bbox_inches='tight',
-        pad_inches=0.04,
+        pad_inches=PAD_INCHES,
         facecolor='white',
     )
     return tiff_path, pdf_path, svg_path, png_path
@@ -228,42 +237,54 @@ def create_loss_figure():
         wspace=0.30,
         hspace=0.34,
     )
-    fig.supxlabel(
-        'Epoch',
-        x=0.53,
-        y=0.025,
-        fontsize=16.0,
-        color=DARK,
-    )
-    fig.supylabel(
-        'Loss',
-        x=0.052,
-        y=0.48,
-        fontsize=16.0,
-        color=DARK,
-    )
-    fig.text(
-        0.014,
-        0.675,
-        'Single peak',
-        ha='center',
-        va='center',
-        rotation=90,
-        fontsize=16.0,
-        fontweight='bold',
-        color=DARK,
-    )
-    fig.text(
-        0.014,
-        0.285,
-        'Dual peak',
-        ha='center',
-        va='center',
-        rotation=90,
-        fontsize=16.0,
-        fontweight='bold',
-        color=DARK,
-    )
+    # Every panel of the bottom row names its own x axis and every panel of the
+    # left column its own y axis, as in the paper's other grids.  A single
+    # shared label had sat under the middle column only, and between the rows.
+    for ax in axes[1, :]:
+        ax.set_xlabel('Epoch', fontsize=16.0, color=DARK)
+    for ax in axes[:, 0]:
+        ax.set_ylabel('Loss', fontsize=16.0, color=DARK)
+    fig.align_xlabels(axes[1, :])
+    fig.align_ylabels(axes[:, 0])
+    # Row names, centred on their row.
+    row_names = []
+    for row, name in enumerate(('Single-notch', 'Double-notch')):
+        box = axes[row, 0].get_position()
+        row_names.append(fig.text(
+            0.014,
+            0.5 * (box.y0 + box.y1),
+            name,
+            ha='center',
+            va='center',
+            rotation=90,
+            fontsize=16.0,
+            fontweight='bold',
+            color=DARK,
+        ))
+
+    # Panel letters, one per row, at the figure's left edge: (a) level with
+    # the column titles, (b) with the top of its row, where they had been
+    # placed by hand in the manuscript.
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    # The saved width, which bbox_inches='tight' crops to the content.
+    width_pt = (fig.get_tightbbox(renderer).width + 2 * PAD_INCHES) * 72.0
+    for row in range(axes.shape[0]):
+        anchor = axes[row, 0].title if row == 0 else axes[row, 0]
+        # Positioned on the row name and the title themselves, not on
+        # coordinates measured here: the raster and vector outputs set text a
+        # little differently, and a letter fixed in figure coordinates would
+        # stick out past the row name in some of them.
+        axes[row, 0].annotate(
+            f'({"ab"[row]})',
+            xy=(0.0, 1.0),
+            xycoords=(row_names[row], anchor),
+            ha='left',
+            va='top',
+            fontsize=LETTER_SHARE * width_pt,
+            fontfamily='sans-serif',
+            color=DARK,
+        )
 
     train_handle = Line2D([], [], color=BLUE, linewidth=1.35)
     validation_handle = Line2D([], [], color=ORANGE, linewidth=1.25)
