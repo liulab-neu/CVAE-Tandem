@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Create a publication-style 2x3 training-loss figure."""
 
+import math
 import os
 import re
 
@@ -228,6 +229,14 @@ def create_loss_figure():
                 ax.set_title(title, pad=8, fontweight='bold', color=DARK)
             ax.set_xlim(0, int(epochs.max()))
             style_axis(ax)
+            # A log axis needs at least two labelled decades to be readable;
+            # extend the lower limit to the decade below the data if the
+            # curves span fewer than two powers of ten.
+            low, high = ax.get_ylim()
+            decades = math.floor(math.log10(high)) - math.ceil(math.log10(low)) + 1
+            if decades < 2:
+                # A small margin keeps the new bottom label clear of the x-axis 0.
+                ax.set_ylim(0.75 * 10.0 ** math.floor(math.log10(low)), high)
 
     fig.subplots_adjust(
         left=0.10,
